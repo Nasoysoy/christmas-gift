@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Letter for Christine ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: linear-gradient(135deg, #10251e, #183d30, #421e2c);
+    color: #fff;
+}
+
+/* Snow */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+    z-index: 1;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Background decorations */
+.decoration {
+    position: fixed;
+    font-size: 25px;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+/* Intro popup */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.popup {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 25px;
+    text-align: center;
+    background: #fff8ed;
+    color: #55372d;
+    border-radius: 22px;
+    box-shadow: 0 0 40px rgba(255, 220, 170, 0.25);
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.popup h1 {
+    color: #9c273d;
+    margin-bottom: 15px;
+    font-size: 27px;
+}
+
+.popup p {
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.start-btn {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #9c273d;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    background: #701a2c;
+    transform: scale(1.05);
+}
+
+/* Moving letter */
+#letterButton {
+    position: fixed;
+    display: none;
+    z-index: 5;
+    border: 2px solid #e9c58c;
+    border-radius: 15px;
+    padding: 17px 23px;
+    background: #fff4dc;
+    color: #8e2639;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: left 0.18s ease, top 0.18s ease;
+    white-space: nowrap;
+}
+
+#letterButton:hover {
+    transform: rotate(-5deg);
+}
+
+/* Main letter */
+#mainContent {
+    display: none;
+    position: relative;
+    z-index: 2;
+    padding: 60px 18px;
+    min-height: 100vh;
+}
+
+.letter-container {
+    max-width: 750px;
+    margin: auto;
+    background: #fff8ed;
+    color: #49352d;
+    padding: 45px 35px;
+    border-radius: 8px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.35);
+    border: 5px double #d5b47c;
+    animation: openLetter 1.2s ease;
+}
+
+@keyframes openLetter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.top-decoration {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    text-align: center;
+    color: #9c273d;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a17a56;
+    font-style: italic;
+    margin-bottom: 35px;
+}
+
+.letter-body {
+    font-size: 17px;
+    line-height: 1.95;
+    text-align: justify;
+}
+
+.letter-body p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    margin-top: 35px;
+    line-height: 1.8;
+    color: #8c2639;
+}
+
+.read-reminder {
+    margin: 30px auto 0;
+    padding: 18px;
+    text-align: center;
+    background: #f6ead9;
+    border-radius: 12px;
+    color: #79533e;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.footer {
+    text-align: center;
+    color: #f5d9ae;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .letter-container {
+        padding: 30px 22px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .letter-body {
+        font-size: 15px;
+        text-align: left;
+    }
+
+    #letterButton {
+        font-size: 16px;
+        padding: 14px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration" style="top:10%;left:8%">🎄</div>
+<div class="decoration" style="top:25%;right:8%">⭐</div>
+<div class="decoration" style="bottom:15%;left:12%">🎁</div>
+<div class="decoration" style="bottom:20%;right:10%">❄️</div>
+
+<!-- Intro popup -->
+<div class="overlay" id="intro">
+    <div class="popup">
+        <div style="font-size:45px;margin-bottom:12px;">💌</div>
+        <h1>For You, Christine!</h1>
+        <p>
+            I have something special for you this Christmas.
+            But first, you have to catch your little Christmas letter!
+        </p>
+        <p>
+            <b>Click the letter if you can!</b>
+        </p>
+        <button class="start-btn" onclick="startGame()">
+            I'm Ready! 🎄
+        </button>
+    </div>
+</div>
+
+<!-- Moving letter -->
+<button id="letterButton" onclick="openLetter()">
+    💌 Catch Me!
+</button>
+
+<!-- Christmas letter -->
+<main id="mainContent">
+    <div class="letter-container">
+
+        <div class="top-decoration">🎄 ✨ 🎁 ✨ 🎄</div>
+
+        <h2>Merry Christmas, Christine</h2>
+        <div class="subtitle">
+            A little letter, written just for you ❤️
+        </div>
+
+        <div class="letter-body">
+
+            <p>Dear Christine,</p>
+
+            <p>
+                Merry Christmas, Christine! I hope that today brings
+                you happiness, comfort, and all the little things that
+                make you smile. I know this Christmas might feel a
+                little different for us compared to what we may have
+                imagined. Things between us have not been the easiest
+                lately, and I know that we are still taking some time
+                to understand ourselves and everything that has
+                happened.
+            </p>
+
+            <p>
+                Even so, I did not want this day to pass without
+                giving you something and reminding you that you are
+                appreciated. I know that we have had misunderstandings,
+                difficult conversations, and moments when we struggled
+                to understand each other. I know there are things
+                that have hurt us, and I do not want to dismiss any
+                of those feelings just because it is Christmas.
+            </p>
+
+            <p>
+                I am sorry for the times when my actions or words
+                made things harder for you. I am sorry for the moments
+                when you felt like you had to keep being considerate
+                even when you were already tired. I never wanted you
+                to feel that your feelings were too much or that
+                expressing them would only lead to another argument.
+                You deserve to be heard, understood, and treated
+                with patience too.
+            </p>
+
+            <p>
+                I also know that I cannot simply say that I will
+                change and expect everything to become better
+                immediately. There are things I need to understand
+                about myself, and there are things I need to improve
+                through my actions. I want to become someone who
+                listens better, communicates more calmly, and
+                understands your perspective instead of focusing
+                only on my own.
+            </p>
+
+            <p>
+                I miss the little things, Christine. The random
+                conversations, the simple updates, the moments when
+                we could laugh about something silly, and the feeling
+                of having someone to share even the smallest parts
+                of the day with. I miss those moments, but I also
+                understand that we cannot force ourselves to return
+                to them before we are both ready.
+            </p>
+
+            <p>
+                I do not want you to feel pressured by this letter.
+                You do not have to suddenly feel okay, respond in a
+                certain way, or forget everything that has happened.
+                I want you to have the time and space you need.
+                What matters to me is that whenever we are ready
+                to talk and understand each other again, we do it
+                with honesty, patience, and a willingness to listen.
+            </p>
+
+            <p>
+                I hope you never forget that you are someone worth
+                appreciating, even on the days when you do not feel
+                your best. You do not have to be happy all the time.
+                You do not have to have everything figured out.
+                You can have difficult days, feel tired, and take
+                a step back when you need to. I hope you continue
+                taking care of yourself and giving yourself the
+                same kindness that you give to other people.
+            </p>
+
+            <p>
+                Thank you for being part of my year. Thank you for
+                the memories we have made, the conversations we have
+                shared, and the experiences that have taught me
+                things about myself. I am grateful that our paths
+                crossed and that I had the chance to know you.
+                Whatever challenges we face, I hope we can learn
+                from them and become better individuals along the way.
+            </p>
+
+            <p>
+                This Christmas, I wish you a peaceful heart, genuine
+                happiness, good health, and more reasons to smile.
+                I hope you enjoy your time with your family, eat
+                lots of good food, receive things that make you happy,
+                and create memories that you will look back on with
+                a smile.
+            </p>
+
+            <p>
+                And before I end this letter, there is one more thing
+                I want you to know.
+            </p>
+
+            <p>
+                <b>
+                Your CHRISTINE gift is not finished yet!
+                </b>
+                This little surprise is only part of something I have
+                been preparing for you. The gift series is still
+                ongoing, and you will be receiving more surprises
+                by New Year. There are still tons of things waiting
+                for you, and I have more ideas and little surprises
+                planned. I will not tell you what they are just yet
+                because that is something I want to keep as a secret
+                for now. You'll just have to wait and see. Hehe. ❤️
+            </p>
+
+            <p>
+                I hope you enjoy every little surprise, not because
+                you owe me anything in return, but simply because
+                I wanted to make something meaningful for you.
+            </p>
+
+            <div class="signature">
+                With care and warm wishes,<br>
+                <b>Your bombai ❤️</b>
+            </div>
+
+        </div>
+
+        <div class="read-reminder">
+            🤍 Please take your time reading this letter, Christine.
+            There is no need to rush. I hope you read every word
+            knowing that I wrote it sincerely, especially for you.
+            🤍
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with love, just for Christine • Christmas 2026 🎄
+    </div>
+</main>
+
+<script>
+// Create falling snow
+for (let i = 0; i < 45; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = Math.random() * 8 + "s";
+    document.body.appendChild(snow);
+}
+
+const letterButton = document.getElementById("letterButton");
+let attempts = 0;
+let gameActive = false;
+
+function startGame() {
+    document.getElementById("intro").style.display = "none";
+    letterButton.style.display = "block";
+    gameActive = true;
+    moveLetter();
+}
+
+// Move the letter to a random safe position
+function moveLetter() {
+    if (!gameActive) return;
+
+    const padding = 15;
+    const maxX = window.innerWidth - letterButton.offsetWidth - padding;
+    const maxY = window.innerHeight - letterButton.offsetHeight - padding;
+
+    const x = padding + Math.random() * Math.max(0, maxX - padding);
+    const y = padding + Math.random() * Math.max(0, maxY - padding);
+
+    letterButton.style.left = x + "px";
+    letterButton.style.top = y + "px";
+}
+
+// Playful escape: each attempt moves the letter.
+// It becomes easier to catch after several tries.
+letterButton.addEventListener("pointerdown", function(event) {
+    if (!gameActive) return;
+
+    attempts++;
+
+    if (attempts < 6) {
+        event.preventDefault();
+        moveLetter();
+    } else {
+        // After six attempts, let the next click open it.
+        letterButton.textContent = "💌 One more try!";
+        letterButton.style.background = "#ffe4b5";
+        gameActive = false;
+    }
+});
+
+function openLetter() {
+    // This function is also available for keyboard activation.
+    gameActive = false;
+    letterButton.style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Keep the letter inside the screen after resizing.
+window.addEventListener("resize", function() {
+    if (letterButton.style.display === "block" && gameActive) {
+        moveLetter();
+    }
+});
+</script>
+
+</body>
+</html>
